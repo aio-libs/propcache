@@ -46,7 +46,7 @@ cdef class under_cached_property:
     def __get__(self, object inst, owner):
         if inst is None:
             return self
-        cdef dict cache = inst._cache
+        cdef dict cache = <dict?>inst._cache
         cdef PyObject* val
         # PyDict_GetItemRef returns a strong reference, a borrowed one
         # could be freed by a concurrent eviction on free-threaded builds.

@@ -2,7 +2,7 @@ import gc
 import sys
 import threading
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Protocol, TypedDict, TypeVar
+from typing import TYPE_CHECKING, Any, Protocol, TypedDict, TypeVar, cast
 
 import pytest
 
@@ -119,6 +119,24 @@ def test_under_cached_property_check_without_cache(
     a = A()
     with pytest.raises(AttributeError):
         _ = a.prop  # type: ignore[call-overload]
+
+
+def test_under_cached_property_check_none_cache(
+    propcache_module: APIProtocol,
+) -> None:
+    class A:
+        def __init__(self) -> None:
+            """Init."""
+            self._cache = cast("dict[str, int]", None)
+
+        @propcache_module.under_cached_property
+        def prop(self) -> int:
+            """Mock property."""
+            return 1
+
+    a = A()
+    with pytest.raises(TypeError):
+        _ = a.prop
 
 
 def test_under_cached_property_caching(propcache_module: APIProtocol) -> None:

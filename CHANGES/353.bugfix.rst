@@ -1,0 +1,3 @@
+Fixed the Cython ``under_cached_property`` raising ``SystemError`` instead of
+``TypeError`` when the ``_cache`` attribute of the instance is ``None``
+-- by :user:`huangwenhua`.

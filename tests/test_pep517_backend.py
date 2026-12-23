@@ -7,6 +7,7 @@ import sysconfig
 from pathlib import Path
 
 import pytest
+from pep517_backend._backend import get_requires_for_build_wheel
 from pep517_backend._cython_configuration import patched_env
 from setuptools._distutils.ccompiler import new_compiler
 from setuptools._distutils.sysconfig import customize_compiler
@@ -109,3 +110,30 @@ def test_interpreter_flags_survive_the_build_env(
         assert flag in command
     assert TRACE_MACRO in command
     assert f"-ffile-prefix-map={build_dir}={source_dir}" in command
+
+
+@pytest.mark.parametrize(
+    ("value", "expects_pure_python"),
+    [
+        (None, True),
+        ("", True),
+        ("true", True),
+        ("TRUE", True),
+        ("1", True),
+        ("on", True),
+        ("false", False),
+        ("0", False),
+    ],
+)
+def test_get_requires_for_build_wheel_pure_python_setting(
+    monkeypatch: pytest.MonkeyPatch,
+    value: str | None,
+    expects_pure_python: bool,
+) -> None:
+    """Boolean-like PEP 517 config settings accept ``None`` as truthy."""
+    monkeypatch.delenv("PROPCACHE_NO_EXTENSIONS", raising=False)
+
+    requires = get_requires_for_build_wheel({"pure-python": value})
+
+    has_cython = any(req.startswith("Cython") for req in requires)
+    assert (not has_cython) is expects_pure_python

@@ -93,8 +93,10 @@ PURE_PYTHON_MODE_CLI_FALLBACK = not IS_CPYTHON
 """A fallback for ``pure-python`` is not set."""
 
 
-def _is_truthy_setting_value(setting_value: str) -> bool:
-    truthy_values = {'', None, 'true', '1', 'on'}
+def _is_truthy_setting_value(setting_value: str | None) -> bool:
+    if setting_value is None:
+        return True
+    truthy_values = {'', 'true', '1', 'on'}
     return setting_value.lower() in truthy_values
 
 

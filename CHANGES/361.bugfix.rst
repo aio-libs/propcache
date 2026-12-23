@@ -1,0 +1,4 @@
+Fixed ``_is_truthy_setting_value()`` in the in-tree PEP 517 build
+backend to return ``True`` for ``None`` instead of raising
+``AttributeError`` when calling ``.lower()``
+-- by :user:`kaushalrog`.

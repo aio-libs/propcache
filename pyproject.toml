@@ -130,17 +130,3 @@ emit_code_comments = "True"
 
 [tool.codespell]
 ignore-words-list = "ccompiler"
-
-[tool.ruff.lint]
-# Keep this list small and intentional; the rest of the project still
-# relies on flake8 for general style. The rules below are ones we want
-# to enforce repo-wide as a baseline.
-select = [
-  # Import sorting. Replaces the dedicated isort pre-commit hook so the
-  # formatter (ruff format) and the import sorter (ruff check --select I)
-  # come from the same tool and rev.
-  "I",
-]
-
-[tool.ruff.lint.isort]
-known-first-party = ["propcache"]

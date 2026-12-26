@@ -21,7 +21,7 @@ repos:
   hooks:
   - id: ruff-check
     name: ruff check | propcache & tests
-    # Uses the [tool.ruff] config in pyproject.toml. Enforces `I`
+    # Uses the config in .ruff.toml. Enforces `I`
     # (import sorting, replacing isort). Runs before ruff-format
     # because --fix is used.
     args:
@@ -32,7 +32,7 @@ repos:
   - id: ruff-format
     name: ruff format | propcache & tests
     # Replaces the standalone black hook. Defaults to a black-compatible
-    # 88-column style; no [tool.ruff.format] overrides in pyproject.toml.
+    # 88-column style; no [format] overrides in .ruff.toml.
 
 - repo: https://github.com/python-jsonschema/check-jsonschema.git
   rev: 0.38.2
